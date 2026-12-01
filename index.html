@@ -1,172 +1,1062 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tadilat Aşamasındayız</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEGASUPERMORS</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter ve JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        amberGlow: '#f59e0b',
+                        slateDark: '#0f172a',
+                        panelDark: '#1e293b',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Özel kaydırma çubuğu ve animasyonlar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+        
+        .signal-glow {
+            text-shadow: 0 0 15px rgba(245, 158, 11, 0.6);
+        }
+        
+        .key-active {
+            transform: scale(0.95);
+            box-shadow: 0 0 20px rgba(245, 158, 11, 0.5);
+            border-color: #f59e0b !important;
+            background-color: rgba(245, 158, 11, 0.15) !important;
+        }
 
-    body {
-      background-color: #0b132b;
-      color: #ffffff;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      align-items: center;
-      padding: 2rem;
-      position: relative;
-      overflow: hidden;
-    }
+        /* İlerleme çubuğu geçişi */
+        #timeout-bar {
+            transition: width 30ms linear;
+        }
 
-    /* Arka plan parlama efektleri */
-    .glow-1 {
-      position: absolute;
-      top: -20%;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 600px;
-      height: 600px;
-      background: radial-gradient(circle, rgba(28, 37, 65, 0.8) 0%, rgba(11, 19, 43, 0) 70%);
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .glow-2 {
-      position: absolute;
-      bottom: -10%;
-      right: 10%;
-      width: 400px;
-      height: 400px;
-      background: radial-gradient(circle, rgba(58, 80, 107, 0.3) 0%, rgba(11, 19, 43, 0) 70%);
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    /* Ana İçerik Kapsayıcısı */
-    main {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      z-index: 2;
-      max-width: 800px;
-      animation: fadeIn 1.2s ease-out;
-    }
-
-    .icon-wrapper {
-      margin-bottom: 2rem;
-      display: inline-block;
-      padding: 1.25rem;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-      animation: pulse 3s infinite ease-in-out;
-    }
-
-    .icon {
-      width: 48px;
-      height: 48px;
-      stroke: #6fffe9;
-      stroke-width: 1.8;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      fill: none;
-      display: block;
-    }
-
-    h1 {
-      font-size: 2.25rem;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      line-height: 1.4;
-      color: #ffffff;
-      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
-    }
-
-    /* Alt Bilgi (Copyright) */
-    footer {
-      z-index: 2;
-      padding-top: 2rem;
-      text-align: center;
-    }
-
-    .copyright {
-      color: rgba(255, 255, 255, 0.35);
-      font-size: 0.875rem;
-      font-weight: 400;
-      letter-spacing: 0.03em;
-    }
-
-    /* Animasyonlar */
-    @keyframes fadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(15px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @keyframes pulse {
-      0%, 100% {
-        transform: scale(1);
-        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-      }
-      50% {
-        transform: scale(1.05);
-        box-shadow: 0 12px 40px rgba(111, 255, 233, 0.15);
-      }
-    }
-
-    /* Mobil Uyum */
-    @media (max-width: 600px) {
-      h1 {
-        font-size: 1.6rem;
-      }
-      
-      .icon-wrapper {
-        padding: 1rem;
-        margin-bottom: 1.5rem;
-      }
-
-      .icon {
-        width: 36px;
-        height: 36px;
-      }
-    }
-  </style>
+        /* Özel Range Slider Stili */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            cursor: pointer;
+        }
+        input[type="range"]::-webkit-slider-runnable-track {
+            height: 6px;
+            border-radius: 999px;
+            background: #1e293b;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #f59e0b;
+            margin-top: -5px;
+            box-shadow: 0 0 10px rgba(245, 158, 11, 0.5);
+            transition: transform 0.1s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+    </style>
 </head>
-<body>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col font-sans selection:bg-amber-500/30 selection:text-amber-200">
 
-  <div class="glow-1"></div>
-  <div class="glow-2"></div>
+    <!-- Üst Başlık Alanı -->
+    <header class="border-b border-slate-800/80 bg-slate-900/50 backdrop-blur-md sticky top-0 z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <!-- Radyo / Telgraf İkonu (Inline SVG) -->
+                <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/>
+                        <path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/>
+                        <circle cx="12" cy="12" r="2"/>
+                        <path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/>
+                        <path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white">Mors Telgraf Stüdyosu</h1>
+                    <p id="header-subtitle" class="text-xs text-slate-400">Klavyeden <kbd class="px-1.5 py-0.5 bg-slate-800 rounded text-amber-400 font-mono">N</kbd> (Kısa) ve <kbd class="px-1.5 py-0.5 bg-slate-800 rounded text-amber-400 font-mono">M</kbd> (Uzun) tuşlarını kullanın</p>
+                </div>
+            </div>
 
-  <main>
-    <div class="icon-wrapper">
-      <svg class="icon" viewBox="0 0 24 24">
-        <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
-      </svg>
-    </div>
-    <h1>Bu web sitesi şuanda tadilat aşamasındadır</h1>
-  </main>
+            <!-- Mod Seçici ve Ses Kontrolü -->
+            <div class="flex flex-wrap items-center gap-3">
+                <!-- Kontrol Modu Anahtarı (Toggle) -->
+                <div class="bg-slate-950 p-1 rounded-xl border border-slate-800 flex items-center" role="group" aria-label="Kontrol Modu Seçimi">
+                    <button id="mode-nm-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-amber-500 text-slate-950 shadow-sm">
+                        N / M Modu
+                    </button>
+                    <button id="mode-space-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-slate-200">
+                        Space (Maniple) Modu
+                    </button>
+                </div>
 
-  <footer>
-    <p class="copyright">&copy; 2025 Eymen Altay. Tüm Hakları Saklıdır.</p>
-  </footer>
+                <!-- Ses Aç/Kapat -->
+                <button id="sound-toggle" class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-medium text-slate-200 transition-colors" title="Sesi Aç/Kapat">
+                    <svg id="sound-icon-on" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                    </svg>
+                    <svg id="sound-icon-off" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-500 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <line x1="23" y1="9" x2="17" y2="15"></line>
+                        <line x1="17" y1="9" x2="23" y2="15"></line>
+                    </svg>
+                    <span id="sound-text">Ses Açık (600Hz)</span>
+                </button>
+            </div>
+        </div>
+    </header>
 
+    <!-- Ana İçerik Izgarası -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- SOL / ORTA KOLON: Aktif Mors Girişi, Kontroller ve Çevrilen Metin (7 birim) -->
+        <div class="lg:col-span-7 flex flex-col gap-6">
+            
+            <!-- 1. Aktif Mors Sinyal Ekranı -->
+            <section class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl relative overflow-hidden">
+                <!-- Üst Bilgi Satırı -->
+                <div class="flex items-center justify-between mb-3">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-2">
+                        <span id="signal-led" class="w-2.5 h-2.5 rounded-full bg-slate-700 transition-colors duration-75"></span>
+                        Aktif Sinyal Girişi
+                    </span>
+                    <span id="live-preview-badge" class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-800 text-slate-400 border border-slate-700/50">
+                        Bekleniyor...
+                    </span>
+                </div>
+
+                <!-- Büyük Mors Gösterge Kutusu -->
+                <div id="morse-display-box" class="w-full h-36 sm:h-44 bg-slate-950 border-2 border-slate-800 rounded-xl flex flex-col items-center justify-center relative px-4 transition-colors">
+                    <div id="current-morse" class="font-mono text-4xl sm:text-6xl font-bold tracking-[0.25em] text-amber-400 signal-glow min-h-[3.5rem] flex items-center justify-center select-none">
+                        <!-- Nokta ve çizgiler buraya gelecek -->
+                    </div>
+                    <p id="placeholder-hint" class="text-slate-600 text-sm absolute pointer-events-none text-center px-4">
+                        Başlamak için <span class="text-slate-400 font-semibold">N</span> veya <span class="text-slate-400 font-semibold">M</span> tuşuna basın
+                    </p>
+                </div>
+
+                <!-- Harf Tamamlama Süresi İlerleme Çubuğu ve Süre Ayarı -->
+                <div class="w-full h-1.5 bg-slate-800 rounded-full mt-3 overflow-hidden">
+                    <div id="timeout-bar" class="h-full bg-amber-500 w-0 rounded-full"></div>
+                </div>
+                
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 mt-2.5 bg-slate-950/60 px-3 py-2 rounded-xl border border-slate-800/80">
+                    <div class="flex items-center gap-2.5 flex-1 min-w-[200px]">
+                        <label for="delay-slider" class="whitespace-nowrap font-medium text-slate-300 flex items-center gap-1.5">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                            Harf Bekleme:
+                        </label>
+                        <input id="delay-slider" type="range" min="0.3" max="2.5" step="0.1" value="0.9" class="w-full max-w-[140px]">
+                        <span id="delay-value-label" class="font-mono font-bold text-amber-400 bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded text-[11px] min-w-[48px] text-center">0.9 sn</span>
+                    </div>
+                    <span id="status-message" class="text-amber-400/90 font-medium text-[11px] min-h-[16px]"></span>
+                </div>
+
+                <!-- MOD 1: N / M Klasik Kontrol Butonları -->
+                <div id="controls-nm" class="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-4">
+                    <button id="btn-short" class="col-span-1 flex flex-col items-center justify-center py-4 px-3 rounded-xl bg-slate-800/90 hover:bg-slate-800 border-2 border-slate-700 active:scale-95 transition-all select-none cursor-pointer group">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="w-3.5 h-3.5 rounded-full bg-amber-400 group-hover:scale-110 transition-transform"></span>
+                            <span class="font-bold text-base sm:text-lg text-white">KISA ( . )</span>
+                        </div>
+                        <span class="text-xs text-slate-400 font-mono">Tuş: [ N ] • 100ms</span>
+                    </button>
+
+                    <button id="btn-long" class="col-span-1 flex flex-col items-center justify-center py-4 px-3 rounded-xl bg-slate-800/90 hover:bg-slate-800 border-2 border-slate-700 active:scale-95 transition-all select-none cursor-pointer group">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="w-8 h-3.5 rounded-full bg-amber-400 group-hover:scale-110 transition-transform"></span>
+                            <span class="font-bold text-base sm:text-lg text-white">UZUN ( - )</span>
+                        </div>
+                        <span class="text-xs text-slate-400 font-mono">Tuş: [ M ] • 300ms</span>
+                    </button>
+
+                    <button id="btn-space-nm" class="col-span-2 sm:col-span-1 flex flex-col items-center justify-center py-4 px-3 rounded-xl bg-slate-800/50 hover:bg-slate-800 border-2 border-slate-700/80 active:scale-95 transition-all select-none cursor-pointer">
+                        <span class="font-bold text-sm sm:text-base text-slate-200 mb-1">KELİME BOŞLUĞU</span>
+                        <span class="text-xs text-slate-400 font-mono">Tuş: [ SPACE ]</span>
+                    </button>
+                </div>
+
+                <!-- MOD 2: Tek Tuş / Space (Telgraf Maniplesi) Kontrol Alanı -->
+                <div id="controls-space" class="hidden grid-cols-1 sm:grid-cols-3 gap-3 mt-4">
+                    <button id="btn-telegraph-key" type="button" class="sm:col-span-2 flex flex-col items-center justify-center py-4 px-4 rounded-xl bg-slate-800/90 hover:bg-slate-800 border-2 border-slate-700 transition-all select-none cursor-pointer group touch-none">
+                        <div class="flex items-center gap-2.5 mb-1">
+                            <span class="w-3.5 h-3.5 rounded-full bg-amber-400 animate-pulse"></span>
+                            <span class="font-bold text-base sm:text-lg text-white tracking-wide">TELGRAF MANİPLESİ (BASILI TUT)</span>
+                        </div>
+                        <span class="text-xs text-slate-400 font-mono">Tuş: [ SPACE ] • Kısa dokunuş ( . ) | Uzun basış &ge;200ms ( - )</span>
+                    </button>
+
+                    <button id="btn-space-word" type="button" class="sm:col-span-1 flex flex-col items-center justify-center py-4 px-3 rounded-xl bg-slate-800/50 hover:bg-slate-800 border-2 border-slate-700/80 active:scale-95 transition-all select-none cursor-pointer">
+                        <span class="font-bold text-sm sm:text-base text-slate-200 mb-1">KELİME BOŞLUĞU</span>
+                        <span class="text-xs text-slate-400 font-mono">Tuş: [ ENTER ]</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- 2. Çevrilen Metin (Çıktı) Kutusu -->
+            <section class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl flex-1 flex flex-col">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div class="flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="4 7 4 4 20 4 20 7"></polyline>
+                            <line x1="9" y1="20" x2="15" y2="20"></line>
+                            <line x1="12" y1="4" x2="12" y2="20"></line>
+                        </svg>
+                        <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-300">Çevrilen Metin</h2>
+                    </div>
+
+                    <!-- Aksiyon Butonları: Son Harfi Sil, Kopyala, Sıfırla -->
+                    <div class="flex items-center gap-2">
+                        <button id="btn-backspace" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium border border-slate-700 transition-colors flex items-center gap-1.5" title="Son karakteri sil (Backspace)">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"></path><line x1="18" y1="9" x2="12" y2="15"></line><line x1="12" y1="9" x2="18" y2="15"></line></svg>
+                            Sil
+                        </button>
+                        <button id="btn-copy" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium border border-slate-700 transition-colors flex items-center gap-1.5" title="Metni panoya kopyala">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                            <span id="copy-text">Kopyala</span>
+                        </button>
+                        <button id="btn-reset" class="px-3 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 text-xs font-semibold border border-rose-500/30 transition-colors flex items-center gap-1.5" title="Tüm metni ve sinyali sıfırla">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"></path><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path></svg>
+                            Sıfırla
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Metin Çıktı Alanı -->
+                <div class="relative flex-1 min-h-[140px]">
+                    <textarea id="decoded-output" readonly placeholder="Çözümlenen harfler burada birikecek..." class="w-full h-full min-h-[140px] bg-slate-950 border border-slate-800 rounded-xl p-4 font-mono text-xl sm:text-2xl text-emerald-400 tracking-wide focus:outline-none focus:border-slate-700 resize-none"></textarea>
+                </div>
+            </section>
+
+            <!-- 3. Metinden Mors'a Çevirici (Kompakt Panel) -->
+            <section class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div class="flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 12h14"></path>
+                            <path d="m12 5 7 7-7 7"></path>
+                        </svg>
+                        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-300">Metinden Mors'a Çevir</h2>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <button id="btn-play-encoded" type="button" class="px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-400 text-xs font-semibold border border-amber-500/30 transition-colors flex items-center gap-1.5" title="Mors kodunu sesli dinle">
+                            <svg id="play-encoded-icon" xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                            <span id="play-encoded-text">Dinle</span>
+                        </button>
+                        <button id="btn-copy-encoded" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium border border-slate-700 transition-colors flex items-center gap-1" title="Mors çıktısını kopyala">
+                            <span id="copy-encoded-text">Kopyala</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <input id="text-to-morse-input" type="text" placeholder="Buraya metin yazın (örn: SOS veya MERHABA)..." class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-600 focus:outline-none focus:border-amber-500/50 transition-colors">
+                    <input id="morse-encoded-output" type="text" readonly placeholder="Mors çıktısı ( / = boşluk )..." class="w-full bg-slate-950/70 border border-slate-800/80 rounded-xl px-3.5 py-2.5 font-mono text-sm font-bold tracking-wider text-amber-400 placeholder-slate-700 focus:outline-none">
+                </div>
+            </section>
+        </div>
+
+        <!-- SAĞ KOLON: Kopya Çekme / Mors Alfabesi Rehberi (5 birim) -->
+        <aside class="lg:col-span-5 bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl flex flex-col max-h-[calc(100vh-7.5rem)]">
+            <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-800">
+                <div>
+                    <h2 class="text-sm font-bold uppercase tracking-wider text-amber-400 flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+                        Mors Alfabesi Rehberi
+                    </h2>
+                    <p class="text-xs text-slate-400 mt-0.5">Kopya çekmek için karta tıklayabilir veya dinleyebilirsiniz</p>
+                </div>
+                <span class="text-[11px] bg-slate-800 text-slate-300 px-2 py-1 rounded-md font-mono">A-Z / 0-9</span>
+            </div>
+
+            <!-- Alfabe ve Rakam Kartları Izgarası -->
+            <div id="morse-reference-grid" class="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-3 gap-2 overflow-y-auto pr-1 flex-1">
+                <!-- JavaScript ile dinamik olarak doldurulacak -->
+            </div>
+        </aside>
+
+    </main>
+
+    <!-- Alt Bilgi / Telif Hakkı -->
+    <footer class="w-full py-4 px-4 text-center">
+        <p class="text-xs text-slate-600 select-none">© 2025 Eymen Altay. Tüm Hakları Saklıdır.</p>
+    </footer>
+
+    <!-- Uygulama Mantığı -->
+    <script>
+        /**
+         * Uluslararası Mors Alfabesi Sözlüğü (Harfler ve Rakamlar)
+         */
+        const MORSE_DICT = {
+            '.-': 'A',    '-...': 'B',  '-.-.': 'C',  '-..': 'D',
+            '.': 'E',     '..-.': 'F',  '--.': 'G',   '....': 'H',
+            '..': 'I',    '.---': 'J',  '-.-': 'K',   '.-..': 'L',
+            '--': 'M',    '-.': 'N',    '---': 'O',   '.--.': 'P',
+            '--.-': 'Q',  '.-.': 'R',   '...': 'S',   '-': 'T',
+            '..-': 'U',   '...-': 'V',  '.--': 'W',   '-..-': 'X',
+            '-.--': 'Y',  '--..': 'Z',
+            '-----': '0', '.----': '1', '..---': '2', '...--': '3',
+            '....-': '4', '.....': '5', '-....': '6', '--...': '7',
+            '---..': '8', '----.': '9'
+        };
+
+        // Ters sözlük (Harften Mors'a çeviri ve rehber listesi için)
+        const CHAR_TO_MORSE = Object.entries(MORSE_DICT).map(([code, char]) => ({ char, code }));
+        const ENCODE_MAP = Object.fromEntries(Object.entries(MORSE_DICT).map(([code, char]) => [char, code]));
+        const TR_NORMALIZE_MAP = { 'Ç': 'C', 'Ğ': 'G', 'İ': 'I', 'Ö': 'O', 'Ş': 'S', 'Ü': 'U' };
+
+        // Uygulama Durum Değişkenleri
+        let controlMode = 'nm';            // 'nm' (Klasik N/M) veya 'space' (Tek Tuş Maniple)
+        let currentSequence = '';          // Şu an girilmekte olan nokta/çizgi dizisi (örn: ".-")
+        let decodedText = '';              // Alt kutuda biriken çevrilmiş metin
+        let letterTimeout = null;          // Harfi tamamlama zamanlayıcısı
+        let progressInterval = null;       // İlerleme çubuğu animasyon zamanlayıcısı
+        let isSoundEnabled = true;         // Ses açık/kapalı durumu
+        let isPlayingEncoded = false;      // Metinden mors'a sesli oynatma durumu
+        let audioCtx = null;               // Web Audio API Context
+
+        // Maniple (Space Modu) Durum Değişkenleri
+        let isKeyDown = false;             // Maniple şu an basılı mı?
+        let pressStartTime = 0;            // Basmaya başlama zamanı (ms)
+        let activeOscillator = null;       // Sürekli ses için aktif osilatör
+        let activeGainNode = null;         // Sürekli ses için aktif gain düğümü
+
+        // Ayarlanabilir ve Sabit Süreler
+        let letterPauseMs = 900;           // Hareketsizlik sonrası harfe dönüşme süresi (ms)
+        const SHORT_BEEP_MS = 100;         // N tuşu nokta (.) ses süresi (ms)
+        const LONG_BEEP_MS = 300;          // M tuşu çizgi (-) ses süresi (ms)
+        const MANIPLE_THRESHOLD_MS = 200;  // Space modunda nokta/çizgi ayrım eşiği (ms)
+        const FREQUENCY_HZ = 600;          // Telgraf osilatör frekansı (Hz)
+
+        // DOM Elementleri
+        const elHeaderSubtitle = document.getElementById('header-subtitle');
+        const elCurrentMorse = document.getElementById('current-morse');
+        const elPlaceholderHint = document.getElementById('placeholder-hint');
+        const elLivePreviewBadge = document.getElementById('live-preview-badge');
+        const elSignalLed = document.getElementById('signal-led');
+        const elTimeoutBar = document.getElementById('timeout-bar');
+        const elStatusMessage = document.getElementById('status-message');
+        const elDecodedOutput = document.getElementById('decoded-output');
+        const elReferenceGrid = document.getElementById('morse-reference-grid');
+        
+        // Mod ve Süre Ayarı DOM Elementleri
+        const btnModeNm = document.getElementById('mode-nm-btn');
+        const btnModeSpace = document.getElementById('mode-space-btn');
+        const elControlsNm = document.getElementById('controls-nm');
+        const elControlsSpace = document.getElementById('controls-space');
+        const elDelaySlider = document.getElementById('delay-slider');
+        const elDelayValueLabel = document.getElementById('delay-value-label');
+
+        const btnShort = document.getElementById('btn-short');
+        const btnLong = document.getElementById('btn-long');
+        const btnSpaceNm = document.getElementById('btn-space-nm');
+        const btnTelegraphKey = document.getElementById('btn-telegraph-key');
+        const btnSpaceWord = document.getElementById('btn-space-word');
+        const btnReset = document.getElementById('btn-reset');
+        const btnBackspace = document.getElementById('btn-backspace');
+        const btnCopy = document.getElementById('btn-copy');
+        const btnSoundToggle = document.getElementById('sound-toggle');
+
+        // Metinden Mors'a Çevirici DOM Elementleri
+        const elTextToMorseInput = document.getElementById('text-to-morse-input');
+        const elMorseEncodedOutput = document.getElementById('morse-encoded-output');
+        const btnPlayEncoded = document.getElementById('btn-play-encoded');
+        const btnCopyEncoded = document.getElementById('btn-copy-encoded');
+
+        /**
+         * AudioContext'i güvenli şekilde başlatır veya uyandırır
+         */
+        function ensureAudioContext() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContext();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        /**
+         * Web Audio API ile belirli süreli 600Hz bip sesi üretir (N/M Modu ve Rehber için)
+         * @param {number} durationMs - Sesin milisaniye cinsinden süresi
+         */
+        function playBeep(durationMs) {
+            if (!isSoundEnabled) return;
+
+            try {
+                ensureAudioContext();
+
+                const oscillator = audioCtx.createOscillator();
+                const gainNode = audioCtx.createGain();
+
+                oscillator.type = 'sine';
+                oscillator.frequency.setValueAtTime(FREQUENCY_HZ, audioCtx.currentTime);
+
+                const now = audioCtx.currentTime;
+                const durationSec = durationMs / 1000;
+
+                gainNode.gain.setValueAtTime(0.001, now);
+                gainNode.gain.exponentialRampToValueAtTime(0.25, now + 0.015);
+                gainNode.gain.setValueAtTime(0.25, now + Math.max(0.015, durationSec - 0.02));
+                gainNode.gain.exponentialRampToValueAtTime(0.001, now + durationSec);
+
+                oscillator.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+
+                oscillator.start(now);
+                oscillator.stop(now + durationSec + 0.01);
+            } catch (err) {
+                console.warn('Ses çalınamadı:', err);
+            }
+        }
+
+        /**
+         * Space (Maniple) Modu için kesintisiz ton başlatır
+         */
+        function startContinuousTone() {
+            if (!isSoundEnabled || activeOscillator) return;
+
+            try {
+                ensureAudioContext();
+                const now = audioCtx.currentTime;
+
+                activeOscillator = audioCtx.createOscillator();
+                activeGainNode = audioCtx.createGain();
+
+                activeOscillator.type = 'sine';
+                activeOscillator.frequency.setValueAtTime(FREQUENCY_HZ, now);
+
+                activeGainNode.gain.setValueAtTime(0.001, now);
+                activeGainNode.gain.exponentialRampToValueAtTime(0.25, now + 0.015);
+
+                activeOscillator.connect(activeGainNode);
+                activeGainNode.connect(audioCtx.destination);
+                activeOscillator.start(now);
+            } catch (err) {
+                console.warn('Sürekli ses başlatılamadı:', err);
+            }
+        }
+
+        /**
+         * Space (Maniple) Modu için kesintisiz tonu yumuşakça durdurur
+         */
+        function stopContinuousTone() {
+            if (!activeOscillator || !activeGainNode) return;
+
+            try {
+                const now = audioCtx.currentTime;
+                activeGainNode.gain.cancelScheduledValues(now);
+                activeGainNode.gain.setValueAtTime(Math.max(0.001, activeGainNode.gain.value), now);
+                activeGainNode.gain.exponentialRampToValueAtTime(0.001, now + 0.02);
+
+                const oscToStop = activeOscillator;
+                setTimeout(() => {
+                    try { oscToStop.stop(); oscToStop.disconnect(); } catch (e) {}
+                }, 25);
+            } catch (err) {
+                console.warn('Sürekli ses durdurulamadı:', err);
+            } finally {
+                activeOscillator = null;
+                activeGainNode = null;
+            }
+        }
+
+        /**
+         * Görsel LED ve Buton geri bildirimini tetikler (N/M modu için)
+         */
+        function triggerVisualPulse(type, durationMs) {
+            setSignalVisualActive(true, type === '.' ? btnShort : btnLong);
+            setTimeout(() => {
+                setSignalVisualActive(false, type === '.' ? btnShort : btnLong);
+            }, durationMs);
+        }
+
+        /**
+         * LED ve ilgili butonun aktif/pasif parlama durumunu ayarlar
+         */
+        function setSignalVisualActive(isActive, targetButton) {
+            if (isActive) {
+                elSignalLed.classList.remove('bg-slate-700');
+                elSignalLed.classList.add('bg-amber-400', 'shadow-[0_0_10px_#f59e0b]');
+                if (targetButton) targetButton.classList.add('key-active');
+            } else {
+                elSignalLed.classList.remove('bg-amber-400', 'shadow-[0_0_10px_#f59e0b]');
+                elSignalLed.classList.add('bg-slate-700');
+                if (targetButton) targetButton.classList.remove('key-active');
+            }
+        }
+
+        /**
+         * Yeni bir Mors sinyali ('.' veya '-') ekler
+         * @param {string} symbol - '.' veya '-'
+         * @param {boolean} withFeedback - Ses ve görsel darbe çalınsın mı? (Maniple bırakıldığında false gönderilir)
+         */
+        function addSignal(symbol, withFeedback = true) {
+            if (currentSequence.length >= 6) {
+                commitCurrentSequence();
+            }
+
+            currentSequence += symbol;
+
+            if (withFeedback) {
+                const duration = symbol === '.' ? SHORT_BEEP_MS : LONG_BEEP_MS;
+                playBeep(duration);
+                triggerVisualPulse(symbol, duration);
+            }
+
+            updateDisplay();
+            highlightMatchingCards();
+            resetAndStartTimer();
+        }
+
+        /**
+         * Space (Maniple) Modu: Basmaya başlama işlemi
+         */
+        function handleManipleDown() {
+            if (isKeyDown) return;
+            isKeyDown = true;
+            pressStartTime = performance.now();
+
+            // Basılı tutulurken harf tamamlama zamanlayıcısını duraklat
+            clearTimeout(letterTimeout);
+            clearInterval(progressInterval);
+            elTimeoutBar.style.width = '100%';
+            elStatusMessage.textContent = 'Sinyal gönderiliyor...';
+
+            startContinuousTone();
+            setSignalVisualActive(true, btnTelegraphKey);
+        }
+
+        /**
+         * Space (Maniple) Modu: Bırakma işlemi ve süreye göre (.) veya (-) kararı
+         */
+        function handleManipleUp() {
+            if (!isKeyDown) return;
+            isKeyDown = false;
+
+            const heldDuration = performance.now() - pressStartTime;
+            stopContinuousTone();
+            setSignalVisualActive(false, btnTelegraphKey);
+
+            // Eşik süresine göre kısa veya uzun sinyal belirle
+            const symbol = heldDuration < MANIPLE_THRESHOLD_MS ? '.' : '-';
+            addSignal(symbol, false);
+        }
+
+        /**
+         * Kontrol Modunu ('nm' veya 'space') değiştirir ve arayüzü günceller
+         */
+        function switchControlMode(newMode) {
+            // Eğer geçiş sırasında maniple basılı kaldıysa temizle
+            if (isKeyDown) {
+                isKeyDown = false;
+                stopContinuousTone();
+                setSignalVisualActive(false, btnTelegraphKey);
+            }
+
+            controlMode = newMode;
+
+            if (newMode === 'nm') {
+                // Sekme stilleri
+                btnModeNm.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-amber-500 text-slate-950 shadow-sm';
+                btnModeSpace.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-slate-200';
+
+                // Kontrol panelleri
+                elControlsNm.classList.remove('hidden');
+                elControlsNm.classList.add('grid');
+                elControlsSpace.classList.add('hidden');
+                elControlsSpace.classList.remove('grid');
+
+                // İpuçları
+                elHeaderSubtitle.innerHTML = 'Klavyeden <kbd class="px-1.5 py-0.5 bg-slate-800 rounded text-amber-400 font-mono">N</kbd> (Kısa) ve <kbd class="px-1.5 py-0.5 bg-slate-800 rounded text-amber-400 font-mono">M</kbd> (Uzun) tuşlarını kullanın';
+                elPlaceholderHint.innerHTML = 'Başlamak için <span class="text-slate-400 font-semibold">N</span> veya <span class="text-slate-400 font-semibold">M</span> tuşuna basın';
+            } else {
+                // Sekme stilleri
+                btnModeSpace.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-amber-500 text-slate-950 shadow-sm';
+                btnModeNm.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-slate-200';
+
+                // Kontrol panelleri
+                elControlsSpace.classList.remove('hidden');
+                elControlsSpace.classList.add('grid');
+                elControlsNm.classList.add('hidden');
+                elControlsNm.classList.remove('grid');
+
+                // İpuçları
+                elHeaderSubtitle.innerHTML = 'Klavyeden <kbd class="px-1.5 py-0.5 bg-slate-800 rounded text-amber-400 font-mono">SPACE</kbd> tuşuna kısa/uzun basarak mors sinyali üretin';
+                elPlaceholderHint.innerHTML = 'Başlamak için <span class="text-slate-400 font-semibold">SPACE</span> tuşuna kısa dokunun veya basılı tutun';
+            }
+        }
+
+        /**
+         * Aktif sinyal ekranını ve canlı tahmin rozetini günceller
+         */
+        function updateDisplay() {
+            // Nokta ve çizgileri daha okunaklı karakterlerle göster (isteğe bağlı görsel iyileştirme)
+            elCurrentMorse.textContent = currentSequence;
+
+            if (currentSequence.length > 0) {
+                elPlaceholderHint.classList.add('hidden');
+                const matchedChar = MORSE_DICT[currentSequence];
+                if (matchedChar) {
+                    elLivePreviewBadge.textContent = `Eşleşen Harf: ${matchedChar}`;
+                    elLivePreviewBadge.className = 'text-xs font-mono font-bold px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+                } else {
+                    elLivePreviewBadge.textContent = 'Tanımsız Sinyal';
+                    elLivePreviewBadge.className = 'text-xs font-mono px-2.5 py-1 rounded-md bg-rose-500/15 text-rose-300 border border-rose-500/30';
+                }
+            } else {
+                elPlaceholderHint.classList.remove('hidden');
+                elLivePreviewBadge.textContent = 'Bekleniyor...';
+                elLivePreviewBadge.className = 'text-xs font-mono px-2.5 py-1 rounded-md bg-slate-800 text-slate-400 border border-slate-700/50';
+            }
+        }
+
+        /**
+         * Hareketsizlik zamanlayıcısını ve alttaki ilerleme çubuğunu yönetir
+         */
+        function resetAndStartTimer() {
+            clearTimeout(letterTimeout);
+            clearInterval(progressInterval);
+
+            const startTime = Date.now();
+            elTimeoutBar.style.width = '100%';
+            elStatusMessage.textContent = 'Harfe çevriliyor...';
+
+            progressInterval = setInterval(() => {
+                const elapsed = Date.now() - startTime;
+                const remainingPct = Math.max(0, 100 - (elapsed / letterPauseMs) * 100);
+                elTimeoutBar.style.width = `${remainingPct}%`;
+
+                if (remainingPct <= 0) {
+                    clearInterval(progressInterval);
+                }
+            }, 30);
+
+            letterTimeout = setTimeout(() => {
+                commitCurrentSequence();
+            }, letterPauseMs);
+        }
+
+        /**
+         * Mevcut Mors dizisini harfe dönüştürür ve aşağıdaki metin kutusuna aktarır
+         */
+        function commitCurrentSequence() {
+            clearTimeout(letterTimeout);
+            clearInterval(progressInterval);
+            elTimeoutBar.style.width = '0%';
+
+            if (!currentSequence) return;
+
+            const translatedChar = MORSE_DICT[currentSequence] || '?';
+            decodedText += translatedChar;
+            elDecodedOutput.value = decodedText;
+            
+            // Metin kutusunu en sona kaydır
+            elDecodedOutput.scrollTop = elDecodedOutput.scrollHeight;
+
+            // Durum mesajı göster
+            elStatusMessage.textContent = translatedChar === '?' 
+                ? `Bilinmeyen kod (${currentSequence})` 
+                : `'${translatedChar}' eklendi`;
+
+            setTimeout(() => {
+                if (!currentSequence) elStatusMessage.textContent = '';
+            }, 1500);
+
+            // Ortadaki aktif girişi temizle
+            currentSequence = '';
+            updateDisplay();
+            highlightMatchingCards();
+        }
+
+        /**
+         * Kelimeler arası boşluk ekler
+         */
+        function addWordSpace() {
+            // Eğer aktif bir harf giriliyorsa önce onu tamamla
+            if (currentSequence.length > 0) {
+                commitCurrentSequence();
+            }
+            // Üst üste gereksiz boşluk eklemeyi önle
+            if (decodedText.length > 0 && !decodedText.endsWith(' ')) {
+                decodedText += ' ';
+                elDecodedOutput.value = decodedText;
+                elStatusMessage.textContent = 'Boşluk eklendi';
+            }
+        }
+
+        /**
+         * Tüm metni ve mevcut girişi sıfırlar
+         */
+        function resetAll() {
+            clearTimeout(letterTimeout);
+            clearInterval(progressInterval);
+            if (isKeyDown) {
+                isKeyDown = false;
+                stopContinuousTone();
+                setSignalVisualActive(false, btnTelegraphKey);
+            }
+            currentSequence = '';
+            decodedText = '';
+            elDecodedOutput.value = '';
+            elTimeoutBar.style.width = '0%';
+            elStatusMessage.textContent = 'Ekran sıfırlandı';
+            updateDisplay();
+            highlightMatchingCards();
+
+            setTimeout(() => {
+                elStatusMessage.textContent = '';
+            }, 1500);
+        }
+
+        /**
+         * Sağ taraftaki Mors Alfabesi rehber tablosunu oluşturur
+         */
+        function renderReferenceGrid() {
+            elReferenceGrid.innerHTML = '';
+
+            CHAR_TO_MORSE.forEach(item => {
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.dataset.code = item.code;
+                card.className = 'morse-card flex items-center justify-between px-3 py-2.5 rounded-xl bg-slate-950/80 hover:bg-slate-800 border border-slate-800/90 transition-all text-left group cursor-pointer';
+                
+                card.innerHTML = `
+                    <span class="font-bold text-base text-slate-200 group-hover:text-amber-400 transition-colors">${item.char}</span>
+                    <span class="font-mono text-sm font-bold tracking-widest text-amber-400/90">${item.code}</span>
+                `;
+
+                // Karta tıklandığında o harfin mors sesini sırayla çal (öğrenme kolaylığı)
+                card.addEventListener('click', () => playMorseSequenceDemo(item.code, card));
+
+                elReferenceGrid.appendChild(card);
+            });
+        }
+
+        /**
+         * Rehber kartına tıklandığında ilgili harfin mors sinyalini sesli olarak dinletir
+         */
+        async function playMorseSequenceDemo(code, cardElement) {
+            cardElement.classList.add('border-amber-500', 'bg-amber-500/10');
+            for (let i = 0; i < code.length; i++) {
+                const sym = code[i];
+                const dur = sym === '.' ? SHORT_BEEP_MS : LONG_BEEP_MS;
+                playBeep(dur);
+                await new Promise(r => setTimeout(r, dur + 90));
+            }
+            cardElement.classList.remove('border-amber-500', 'bg-amber-500/10');
+        }
+
+        /**
+         * Girilmekte olan sinyalle eşleşen veya o sinyalle başlayan kartları rehberde vurgular
+         */
+        function highlightMatchingCards() {
+            const cards = document.querySelectorAll('.morse-card');
+            cards.forEach(card => {
+                const code = card.dataset.code;
+                // Önce tüm vurgu sınıflarını temizle
+                card.classList.remove('ring-2', 'ring-emerald-400', 'bg-emerald-950/40', 'border-amber-500/60', 'bg-amber-950/20', 'opacity-40');
+
+                if (!currentSequence) return;
+
+                if (code === currentSequence) {
+                    // Tam eşleşme
+                    card.classList.add('ring-2', 'ring-emerald-400', 'bg-emerald-950/40');
+                    card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                } else if (code.startsWith(currentSequence)) {
+                    // Olası devam eşleşmesi
+                    card.classList.add('border-amber-500/60', 'bg-amber-950/20');
+                } else {
+                    // Eşleşmeyenleri hafif soluklaştır
+                    card.classList.add('opacity-40');
+                }
+            });
+        }
+
+        // --- OLAY DİNLEYİCİLERİ (EVENT LISTENERS) ---
+
+        // Mod değiştirme butonları
+        btnModeNm.addEventListener('click', () => switchControlMode('nm'));
+        btnModeSpace.addEventListener('click', () => switchControlMode('space'));
+
+        // Harf bekleme süresi kaydırıcısı (Slider)
+        elDelaySlider.addEventListener('input', (e) => {
+            const val = parseFloat(e.target.value);
+            letterPauseMs = Math.round(val * 1000);
+            elDelayValueLabel.textContent = `${val.toFixed(1)} sn`;
+
+            // Eğer aktif bir harf bekleniyorsa yeni süreye göre zamanlayıcıyı güncelle
+            if (currentSequence.length > 0 && !isKeyDown) {
+                resetAndStartTimer();
+            }
+        });
+
+        // Klavye kontrolleri (KeyDown)
+        window.addEventListener('keydown', (e) => {
+            // Metin giriş kutusuna yazı yazılırken Mors kısayollarını tetikleme
+            if (document.activeElement === elTextToMorseInput) {
+                return;
+            }
+
+            // Space tuşunun sayfayı aşağı kaydırmasını veya butonları tetiklemesini her zaman engelle
+            if (e.code === 'Space') {
+                e.preventDefault();
+            }
+
+            // Tuşa basılı tutulduğunda işletim sistemi tekrarını engelle
+            if (e.repeat) return;
+
+            const key = e.key.toLowerCase();
+
+            if (controlMode === 'nm') {
+                // MOD 1: N ve M tuşları
+                if (key === 'n') {
+                    e.preventDefault();
+                    addSignal('.');
+                } else if (key === 'm') {
+                    e.preventDefault();
+                    addSignal('-');
+                } else if (e.code === 'Space') {
+                    addWordSpace();
+                }
+            } else {
+                // MOD 2: Space (Maniple) modu
+                if (e.code === 'Space') {
+                    handleManipleDown();
+                } else if (e.key === 'Enter') {
+                    e.preventDefault();
+                    addWordSpace();
+                }
+            }
+
+            // Ortak Silme (Backspace) Tuşu
+            if (e.key === 'Backspace') {
+                e.preventDefault();
+                if (currentSequence.length > 0) {
+                    currentSequence = currentSequence.slice(0, -1);
+                    updateDisplay();
+                    highlightMatchingCards();
+                    if (currentSequence.length > 0) resetAndStartTimer();
+                    else {
+                        clearTimeout(letterTimeout);
+                        clearInterval(progressInterval);
+                        elTimeoutBar.style.width = '0%';
+                    }
+                } else if (decodedText.length > 0) {
+                    decodedText = decodedText.slice(0, -1);
+                    elDecodedOutput.value = decodedText;
+                }
+            }
+        });
+
+        // Klavye kontrolleri (KeyUp - Maniple bırakma algılaması için)
+        window.addEventListener('keyup', (e) => {
+            if (document.activeElement === elTextToMorseInput) return;
+
+            if (controlMode === 'space' && e.code === 'Space') {
+                e.preventDefault();
+                handleManipleUp();
+            }
+        });
+
+        // Pencere odağı kaybolursa takılı kalan sesi durdur
+        window.addEventListener('blur', () => {
+            if (isKeyDown) {
+                handleManipleUp();
+            }
+        });
+
+        // Ekran butonları (Fare ve Dokunmatik)
+        btnShort.addEventListener('click', () => addSignal('.'));
+        btnLong.addEventListener('click', () => addSignal('-'));
+        btnSpaceNm.addEventListener('click', () => addWordSpace());
+        btnSpaceWord.addEventListener('click', () => addWordSpace());
+        btnReset.addEventListener('click', () => resetAll());
+
+        // Ekrandaki Telgraf Maniplesi Butonu (Mouse & Touch Basılı Tutma)
+        btnTelegraphKey.addEventListener('mousedown', (e) => {
+            e.preventDefault();
+            handleManipleDown();
+        });
+        window.addEventListener('mouseup', () => {
+            if (controlMode === 'space' && isKeyDown) {
+                handleManipleUp();
+            }
+        });
+        btnTelegraphKey.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            handleManipleDown();
+        }, { passive: false });
+        btnTelegraphKey.addEventListener('touchend', (e) => {
+            e.preventDefault();
+            handleManipleUp();
+        });
+        btnTelegraphKey.addEventListener('touchcancel', () => {
+            if (isKeyDown) handleManipleUp();
+        });
+
+        // Sil (Backspace) butonu
+        btnBackspace.addEventListener('click', () => {
+            if (currentSequence.length > 0) {
+                currentSequence = currentSequence.slice(0, -1);
+                updateDisplay();
+                highlightMatchingCards();
+            } else if (decodedText.length > 0) {
+                decodedText = decodedText.slice(0, -1);
+                elDecodedOutput.value = decodedText;
+            }
+        });
+
+        // Kopyala butonu (iframe uyumlu document.execCommand ile)
+        btnCopy.addEventListener('click', () => {
+            if (!decodedText) return;
+            elDecodedOutput.select();
+            document.execCommand('copy');
+            window.getSelection().removeAllRanges();
+
+            const copyTextSpan = document.getElementById('copy-text');
+            copyTextSpan.textContent = 'Kopyalandı!';
+            btnCopy.classList.add('text-emerald-400', 'border-emerald-500/50');
+
+            setTimeout(() => {
+                copyTextSpan.textContent = 'Kopyala';
+                btnCopy.classList.remove('text-emerald-400', 'border-emerald-500/50');
+            }, 1500);
+        });
+
+        // Ses Aç/Kapat düğmesi
+        btnSoundToggle.addEventListener('click', () => {
+            isSoundEnabled = !isSoundEnabled;
+            const iconOn = document.getElementById('sound-icon-on');
+            const iconOff = document.getElementById('sound-icon-off');
+            const soundText = document.getElementById('sound-text');
+
+            if (isSoundEnabled) {
+                iconOn.classList.remove('hidden');
+                iconOff.classList.add('hidden');
+                soundText.textContent = 'Ses Açık (600Hz)';
+            } else {
+                iconOn.classList.add('hidden');
+                iconOff.classList.remove('hidden');
+                soundText.textContent = 'Ses Kapalı';
+            }
+        });
+
+        /**
+         * Normal metni Uluslararası Mors Alfabesine dönüştürür (Türkçe karakterleri otomatik uyarlar)
+         */
+        function encodeTextToMorse(rawText) {
+            const upperText = rawText.toLocaleUpperCase('tr-TR');
+            return upperText
+                .split('')
+                .map(ch => {
+                    if (ch === ' ') return '/';
+                    const normalized = TR_NORMALIZE_MAP[ch] || ch;
+                    return ENCODE_MAP[normalized] || '';
+                })
+                .filter(Boolean)
+                .join(' ');
+        }
+
+        // Metin yazıldıkça anlık Mors dönüşümü
+        elTextToMorseInput.addEventListener('input', (e) => {
+            elMorseEncodedOutput.value = encodeTextToMorse(e.target.value);
+        });
+
+        // Dönüştürülen Mors kodunu kopyalama
+        btnCopyEncoded.addEventListener('click', () => {
+            if (!elMorseEncodedOutput.value) return;
+            elMorseEncodedOutput.select();
+            document.execCommand('copy');
+            window.getSelection().removeAllRanges();
+
+            const copySpan = document.getElementById('copy-encoded-text');
+            copySpan.textContent = 'Kopyalandı!';
+            btnCopyEncoded.classList.add('text-emerald-400', 'border-emerald-500/50');
+
+            setTimeout(() => {
+                copySpan.textContent = 'Kopyala';
+                btnCopyEncoded.classList.remove('text-emerald-400', 'border-emerald-500/50');
+            }, 1500);
+        });
+
+        // Dönüştürülen Mors kodunu sesli olarak oynatma / durdurma
+        btnPlayEncoded.addEventListener('click', async () => {
+            const morseStr = elMorseEncodedOutput.value;
+            const playText = document.getElementById('play-encoded-text');
+
+            if (isPlayingEncoded) {
+                isPlayingEncoded = false;
+                playText.textContent = 'Dinle';
+                return;
+            }
+
+            if (!morseStr) return;
+
+            isPlayingEncoded = true;
+            playText.textContent = 'Durdur';
+
+            for (let i = 0; i < morseStr.length; i++) {
+                if (!isPlayingEncoded) break;
+                const token = morseStr[i];
+
+                if (token === '.') {
+                    playBeep(SHORT_BEEP_MS);
+                    await new Promise(r => setTimeout(r, SHORT_BEEP_MS + 90));
+                } else if (token === '-') {
+                    playBeep(LONG_BEEP_MS);
+                    await new Promise(r => setTimeout(r, LONG_BEEP_MS + 90));
+                } else if (token === ' ') {
+                    await new Promise(r => setTimeout(r, 200));
+                } else if (token === '/') {
+                    await new Promise(r => setTimeout(r, 350));
+                }
+            }
+
+            isPlayingEncoded = false;
+            playText.textContent = 'Dinle';
+        });
+
+        // Sayfa yüklendiğinde rehber tablosunu başlat
+        window.addEventListener('DOMContentLoaded', () => {
+            renderReferenceGrid();
+        });
+    </script>
 </body>
 </html>
-
-```
