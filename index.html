@@ -449,16 +449,25 @@
 
         // En Çok Kullanılan 10 Telsizcilik Kısaltması ve Q-Kodu
         const COMMON_RADIO_ABBRS = [
+            // Çağrı ve Acil Durumlar
             { abbr: 'CQ',  meaning: 'Genel çağrı (Tüm istasyonlara)' },
             { abbr: 'SOS', meaning: 'Uluslararası acil tehlike çağrısı' },
+            { abbr: 'XXX', meaning: 'Acelelik sinyali (Acil durum uyarısı)' },
+            { abbr: 'TTT', meaning: 'Emniyet sinyali (Seyir / hava uyarısı)' },
+            // Konum, Onay ve Tekrar
             { abbr: 'QTH', meaning: 'Konum / Mevki bilgisi' },
             { abbr: 'QSL', meaning: 'Mesaj anlaşıldı / Alındı onayı' },
-            { abbr: 'QRZ', meaning: 'Beni kim arıyor?' },
-            { abbr: 'QRT', meaning: 'Yayını durduruyorum / Kapatıyorum' },
+            { abbr: 'R',   meaning: 'Anlaşıldı / Tamam (Roger)' },
+            { abbr: 'AGN', meaning: 'Tekrar edin (Again)' },
+            // Kanal Durumu, Hava ve Sinyal
             { abbr: 'QRM', meaning: 'Parazit / Sinyal karışması var' },
-            { abbr: 'RST', meaning: 'Okunabilirlik, Güç ve Ton raporu' },
-            { abbr: '73',  meaning: 'En iyi dileklerimle / Selamlar' },
-            { abbr: 'PSE', meaning: 'Lütfen (Please)' }
+            { abbr: 'QRL', meaning: 'Frekans meşgul mü? / Meşgulüm' },
+            { abbr: 'WX',  meaning: 'Hava durumu raporu (Weather)' },
+            { abbr: 'SIG', meaning: 'Sinyal gücü / İmzası (Signal)' },
+            // Nezaket ve Kapanış
+            { abbr: 'PSE', meaning: 'Lütfen (Please)' },
+            { abbr: 'TU',  meaning: 'Teşekkür ederim (Thank You)' },
+            { abbr: '73',  meaning: 'En iyi dileklerimle / Selamlar' }
         ];
 
         // Uygulama Durum Değişkenleri
